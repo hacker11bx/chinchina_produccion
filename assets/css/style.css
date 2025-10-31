@@ -1,0 +1,308 @@
+/* File: assets/css/style.css */
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.main-container {
+    padding-bottom: 100px;
+}
+
+.main-title {
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+/* --- Contenedor de Controles --- */
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 10px;
+    z-index: 1020;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid #dee2e6;
+}
+
+.progress-container { flex-grow: 1; }
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* --- Cuadrícula de Números --- */
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 300px;
+}
+.spinner-container {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.number-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid transparent;
+    user-select: none;
+}
+.number-box.available {
+    background-color: #e9f5e9;
+    color: #28a745;
+    border-color: #c8e6c9;
+}
+.number-box.available:hover {
+    background-color: #d4edda;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.number-box.selected {
+    background-color: #0d6efd;
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+    border-color: #0b5ed7;
+}
+.number-box.reserved, .number-box.sold {
+    background-color: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* --- Botón Flotante de Acción --- */
+.floating-action-button-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    z-index: 1030;
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translate(-50%, 100px);
+    pointer-events: none;
+}
+.floating-action-button-container.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+/* --- CAMBIO: Paginación por Rangos Deslizable --- */
+.range-pagination-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.range-pagination {
+    display: flex;
+    flex-wrap: nowrap; /* Evita que los botones salten a la siguiente línea */
+    gap: 0.5rem;
+    overflow-x: auto; /* Activa el scroll horizontal */
+    padding: 10px 0;
+    scroll-behavior: smooth; /* Desplazamiento suave con las flechas */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.range-pagination::-webkit-scrollbar {
+    display: none;
+}
+
+.range-btn {
+    font-weight: 600;
+    flex-shrink: 0; /* Evita que los botones se encojan */
+}
+
+.range-btn.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: none; /* Oculto por defecto, se muestra con JS */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.scroll-btn.left {
+    left: -20px;
+}
+.scroll-btn.right {
+    right: -20px;
+}
+.range-pagination-container::before,
+.range-pagination-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    z-index: 1;
+    pointer-events: none;
+}
+.range-pagination-container::before {
+    left: 0;
+    background: linear-gradient(to right, #f0f2f5, transparent);
+}
+.range-pagination-container::after {
+    right: 0;
+    background: linear-gradient(to left, #f0f2f5, transparent);
+}
+
+
+/* --- Paginación Detallada --- */
+.pagination .page-link {
+    border-radius: 50% !important;
+    margin: 0 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pagination .page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* --- Modales y Toast --- */
+.modal-content { border-radius: 12px; border: none; }
+.toast { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px); }
+.toast.success { border-left: 5px solid #28a745; }
+.toast.error { border-left: 5px solid #dc3545; }
+.toast.info { border-left: 5px solid #0dcaf0; }
+.search-result-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+}
+/* * Anula la altura mínima del contenedor de números DENTRO del modal de búsqueda,
+ * para que se adapte a la cantidad de boletos encontrados.
+*/
+#checkTicketsModal .number-grid {
+    min-height: unset;
+}
+/* Limita el ancho del formulario de búsqueda en el modal */
+#checkTicketsModal form {
+    max-width: 400px;
+    margin: 0 auto; /* Centra el formulario */
+}
+/* --- INICIO: Mejora de Scroll para Cuadrícula de Números en Móvil --- */
+
+/* Esta regla se aplica solo a pantallas con un ancho máximo de 767.98px (móviles y tablets pequeñas) */
+@media (max-width: 767.98px) {
+  #number-grid {
+    /* Define una altura máxima para la cuadrícula. 
+       Usamos 50vh, que significa el 50% de la altura de la pantalla del dispositivo. 
+       Puedes ajustar este valor si lo quieres más alto o más bajo (ej. 60vh). */
+    max-height: 50vh;
+    
+    /* Activa el scroll vertical (overflow-y) solo si el contenido excede la altura máxima. */
+    overflow-y: auto;
+
+    /* Mejora la experiencia de scroll en dispositivos táctiles (iOS). */
+    -webkit-overflow-scrolling: touch;
+
+    /* Opcional: Un pequeño padding al final para que los últimos números no queden pegados al borde. */
+    padding-bottom: 20px;
+  }
+}
+
+/* --- FIN: Mejora de Scroll --- */
+/* --- Estilos para la Sección Hero de Dos Columnas --- */
+
+.hero .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Contenedor principal para el layout de 2 columnas */
+.hero-content {
+    display: flex; /* Habilita Flexbox */
+    align-items: center; /* Centra verticalmente el contenido de ambas columnas */
+    gap: 2rem; /* Espacio entre la imagen y el texto */
+}
+
+/* Estilos para la columna de texto */
+.hero-text {
+    flex: 1; /* Permite que la columna de texto se expanda */
+}
+
+/* Estilos para la columna de la imagen */
+.hero-image {
+    flex: 1; /* Permite que la columna de imagen se expanda */
+    text-align: center; /* Centra la imagen en su columna */
+}
+
+.hero-image img {
+    max-width: 100%; /* Asegura que la imagen sea responsiva */
+    height: auto; /* Mantiene la proporción de la imagen */
+    border-radius: 12px; /* Suaviza las esquinas de la imagen */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Añade una sombra sutil */
+}
+
+/* Botón de Llamada a la Acción (CTA) */
+.btn-cta {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 12px 25px;
+    background-color: #ff4500; /* Un color naranja llamativo */
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cta:hover {
+    background-color: #cc3700; /* Un tono más oscuro al pasar el mouse */
+}
+
+
+/* --- Media Query para Responsividad --- */
+/* En pantallas con un ancho máximo de 768px (tablets y móviles) */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column; /* Apila las columnas verticalmente */
+        text-align: center; /* Centra todo el texto */
+    }
+}
